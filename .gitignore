@@ -1,28 +1,35 @@
-# Secretos (nunca versionar)
+# Dependencias
+node_modules/
+
+# Build del frontend
+dist/
+
+# Variables de entorno (nunca se suben). Las plantillas .env.example sí.
 .env
 .env.*
 !.env.example
+
+# Datos y modelos: nunca se versionan (guía de Ciberseguridad)
+/data/
+*.csv
+*.pkl
+*.joblib
+
+# Claves y credenciales
 *.pem
 *.key
 credentials.json
 
-# Node
-node_modules/
-dist/
-build/
-coverage/
+# Logs y cachés
 *.log
+coverage/
 *.tsbuildinfo
 
-# Datos y modelos (nunca versionar)
-/data/
-/models/
-*.pkl
-*.joblib
-*.csv
-
-# IDE / sistema operativo
+# Editor y sistema operativo
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/
+
+# Notas personales de estudio (no forman parte de la entrega)
+estudio/

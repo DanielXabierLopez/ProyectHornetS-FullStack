@@ -1,0 +1,117 @@
+/* ---------- Estructura de las pantallas privadas ----------
+   Móvil: barra arriba, contenido en medio (con su propio scroll) y secciones abajo.
+   Escritorio: barra arriba, secciones a la izquierda y contenido a la derecha. */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.app .topbar {
+  order: 1;
+}
+
+.app__main {
+  flex: 1;
+  order: 2;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.app .sections {
+  order: 3;
+}
+
+@media (min-width: 768px) {
+  .app {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 220px 1fr;
+  }
+
+  .app .topbar {
+    grid-column: 1 / -1;
+  }
+
+  .app .sections {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .app__main {
+    grid-row: 2;
+    grid-column: 2;
+    padding: 24px;
+  }
+}
+
+/* ---------- Pantalla del mapa: el mapa ocupa todo el alto disponible ---------- */
+.page--map {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.page--map h1 {
+  margin-bottom: 0;
+}
+
+/* ---------- Login ---------- */
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 16px;
+  background: linear-gradient(to bottom, #013952, #092231);
+}
+
+.login__panel {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px 24px;
+  background: linear-gradient(0deg, #082d3f 0%, #094462 100%);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.login__text {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+/* ---------- Usuarios ---------- */
+.users-form {
+  max-width: 480px;
+  margin-bottom: 24px;
+}
+
+.users-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.users-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.users-list__email {
+  margin: 0;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.users-list__meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
